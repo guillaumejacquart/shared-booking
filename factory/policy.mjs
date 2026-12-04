@@ -288,6 +288,18 @@ function pickNewerBase(cwd, baseRef, baseline) {
   return baseRef;
 }
 
+export const AUDIENCES = ["personal", "client"];
+
+export function validateConfig(config) {
+  if (!config || typeof config !== "object" || Array.isArray(config)) {
+    return 'factory.json: invalid configuration object';
+  }
+  if (!AUDIENCES.includes(config.audience)) {
+    return 'factory.json: missing or invalid "audience" (expected "personal" or "client")';
+  }
+  return null;
+}
+
 export function checkPolicy({ cwd, baseRef, config }) {
   const policy = config.policy ?? {};
   const commentsMode = policy.comments ?? "block";

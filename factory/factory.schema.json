@@ -4,8 +4,12 @@
   "title": "Software factory configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["factoryVersion", "checks"],
+  "required": ["factoryVersion", "audience", "checks"],
   "properties": {
+    "audience": {
+      "enum": ["personal", "client"],
+      "description": "Who the app is built for. personal: mine, applies the shared visual identity. client: built for someone else, keeps its own identity."
+    },
     "factoryVersion": {
       "type": "integer",
       "const": 1

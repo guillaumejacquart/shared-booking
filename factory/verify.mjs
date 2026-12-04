@@ -2,11 +2,17 @@ import { spawnSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPolicy, formatViolation, POLICY_HINTS } from "./policy.mjs";
+import { checkPolicy, formatViolation, POLICY_HINTS, validateConfig } from "./policy.mjs";
 
 const factoryDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(factoryDir, "..");
 const config = JSON.parse(await readFile(path.join(repoRoot, "factory.json"), "utf8"));
+
+const configError = validateConfig(config);
+if (configError) {
+  console.error(`factory: config failed: ${configError}`);
+  process.exit(1);
+}
 
 const startedAt = new Date();
 const baseRef = process.env.FACTORY_BASE_REF?.trim() || undefined;

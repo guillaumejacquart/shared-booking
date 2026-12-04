@@ -1,12 +1,19 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPolicy, formatViolation, POLICY_HINTS } from "./policy.mjs";
+import { checkPolicy, formatViolation, POLICY_HINTS, validateConfig } from "./policy.mjs";
 
 const factoryDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(factoryDir, "..");
 const config = JSON.parse(await readFile(path.join(repoRoot, "factory.json"), "utf8"));
 const baseRef = process.env.FACTORY_BASE_REF?.trim() || undefined;
+
+const configError = validateConfig(config);
+if (configError) {
+  console.error(`factory: config failed: ${configError}`);
+  console.error('  Set "audience" to "personal" (mine, shared identity) or "client" (other people, own identity).');
+  process.exit(1);
+}
 
 const result = checkPolicy({ cwd: repoRoot, baseRef, config });
 
