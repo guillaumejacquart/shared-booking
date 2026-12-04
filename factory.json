@@ -1,6 +1,7 @@
 {
   "$schema": "./factory/factory.schema.json",
   "factoryVersion": 1,
+  "audience": "client",
   "profile": "next-sqlite",
   "failFast": true,
   "checks": [

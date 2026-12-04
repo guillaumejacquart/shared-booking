@@ -8,6 +8,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+Audience: client — built for someone else. Keeps its own visual identity, never unified with personal apps.
+
 ## Règles de code
 
 Complément aux règles de `~/Sources/perso/Claude.md` (3 couches, TypeScript strict).
